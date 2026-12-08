@@ -30,10 +30,10 @@
       "from_name": "IT Helpdesk",
       "from_address": "it-helpdesk@westbayu-support.example",
       "subject": "Your password expires in 24 hours",
-      "body": "Dear student,\n\nYour portal password expires within 24 hours. To keep your current password, confirm it here:\n\nwestbayu.example/portal\n\nFailure to confirm will suspend your account.\n\nIT Helpdesk",
-      "link_display": "westbayu.example/portal",
+      "body": "Dear student,\n\nYour portal password expires within 24 hours. To keep your current password, confirm it here:\n\nwestbayu-support.example/keep-access\n\nFailure to confirm will suspend your account.\n\nIT Helpdesk",
+      "link_display": "westbayu-support.example/keep-access",
       "link_actual": "westbayu-support.example/keep-access",
-      "tell_location": "Sender address: 'westbayu-support.example' is not the real 'westbayu.example'. Bonus tell: the displayed link text hides a different destination.",
+      "tell_location": "Sender address and link both use 'westbayu-support.example', not the real 'westbayu.example'.",
       "lesson": "Expiry panic + a login link is the oldest phish there is. Open the portal yourself; IT never needs you to 'confirm' a password."
     },
     {
@@ -44,11 +44,11 @@
       "from_name": "Netflix Billing",
       "from_address": "no-reply@netflix-billing.example",
       "subject": "We could not process your payment",
-      "body": "Hello,\n\nYour latest payment of 42 QAR was declined. To avoid losing access to your account within 48 hours, please update your payment details:\n\nnetflix.com/account\n\nThank you,\nThe Netflix Team",
-      "link_display": "netflix.com/account",
+      "body": "Hello,\n\nYour latest payment of 42 QAR was declined. To avoid losing access to your account within 48 hours, please update your payment details:\n\nnetflix-billing.example/update-payment\n\nThank you,\nThe Netflix Team",
+      "link_display": "netflix-billing.example/update-payment",
       "link_actual": "netflix-billing.example/update-payment",
-      "tell_location": "The link. It SAYS netflix.com but the real destination is 'netflix-billing.example'. The sender address carries the same extra word.",
-      "lesson": "Read where a link goes, not what it says. 'Payment failed' plus 48-hour pressure is a classic card-harvesting phish."
+      "tell_location": "The link and sender both use 'netflix-billing.example', not netflix.com.",
+      "lesson": "Read the address, not the brand name inside it. 'Payment failed' plus 48-hour pressure is a classic card-harvesting phish."
     },
     {
       "n": 4,
@@ -122,10 +122,10 @@
       "from_name": "Ahmed K (via CloudDocs)",
       "from_address": "share-notify@clouddocs-drive.example",
       "subject": "Ahmed K shared 'Exam timetable FINAL' with you",
-      "body": "Ahmed K has shared a document with you.\n\nOpen in CloudDocs\n\nIf you do not know Ahmed, you can ignore this email.",
-      "link_display": "Open in CloudDocs",
+      "body": "Ahmed K has shared a document with you.\n\nclouddocs-signin.example/shared?doc=8812\n\nIf you do not know Ahmed, you can ignore this email.",
+      "link_display": "clouddocs-signin.example/shared?doc=8812",
       "link_actual": "clouddocs-signin.example/shared?doc=8812",
-      "tell_location": "The button. 'Open in CloudDocs' leads to a fake sign-in page on a lookalike domain, built to steal your password. It borrows a real classmate's name, which attackers scrape from groups.",
+      "tell_location": "The link goes to 'clouddocs-signin.example', a lookalike sign-in page built to steal your password.",
       "lesson": "Shared-file notifications are a top credential phish. Open shared files from inside the official app, never from the email button."
     },
     {
