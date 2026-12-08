@@ -289,6 +289,16 @@ body.playing #decor{opacity:.2}
 .overlay.on .reveal{animation:sheetUp .38s cubic-bezier(.2,1.2,.4,1) both}
 .overlay.on .reveal.shake{animation:sheetUp .38s cubic-bezier(.2,1.2,.4,1) both,shake .5s ease .3s both}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+
+#v-landing .tag{font-size:16px!important;font-weight:800;color:#fff;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);display:inline-block;padding:8px 18px;border-radius:99px}
+.t3d{display:flex!important;flex-direction:column;align-items:center;gap:6px;line-height:1;font-size:72px;font-weight:900;letter-spacing:3px}
+@keyframes tpop{0%{opacity:0;transform:translateY(-60px) scale(.3) rotate(-18deg)}100%{opacity:1;transform:none}}
+.t3d .row{display:inline-block;padding:6px 26px 10px;border-radius:24px;border:4px solid #ddd0ff}
+.t3d .ph{background:linear-gradient(180deg,#8b5cf6,#5b21b6);box-shadow:0 10px 0 #2e1065,0 18px 26px rgba(10,0,40,.55),inset 0 4px 0 rgba(255,255,255,.35);transform:rotate(-4deg);color:#fff;text-shadow:0 5px 0 #3b1a85;animation:tpop .6s cubic-bezier(.2,1.8,.4,1) both}
+.t3d .rl{background:linear-gradient(180deg,#fff,#d8c8ff);box-shadow:0 10px 0 #7c3aed,0 18px 26px rgba(10,0,40,.55),inset 0 4px 0 rgba(255,255,255,.8);transform:rotate(3deg);color:#5b21b6;text-shadow:0 4px 0 #c4b5fd;animation:tpop .6s cubic-bezier(.2,1.8,.4,1) .2s both}
+.t3d .or{display:inline-block;margin:-18px 0;z-index:2;position:relative;width:44px;height:44px;line-height:44px;border-radius:50%;background:#fff;color:#5b21b6;font-weight:900;font-size:20px;letter-spacing:0;box-shadow:0 5px 0 #4c1d95;animation:tpop .6s cubic-bezier(.2,1.8,.4,1) .5s both}
+@media(max-width:380px){.t3d{font-size:60px}}
+body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #decor .drift:nth-child(6){display:none}
 </style>
 </head>
 <body>
@@ -305,9 +315,8 @@ body.playing #decor{opacity:.2}
 <!-- LANDING -->
 <div class="view on" id="v-landing" style="justify-content:center">
   <div style="text-align:center;margin-bottom:30px">
-    <div class="mascot" id="m-landing" style="margin-bottom:10px"></div>
-    <div class="brand" style="font-size:44px;line-height:1.05"><span class="ph">PHISH</span><br><span class="or">or</span> <span class="rl">REAL</span></div>
-    <div class="tag" style="font-size:14px;margin-top:14px;font-weight:700">10 emails. Can you spot the fish?</div>
+    <div class="brand t3d"><span class="row ph">PHISH</span><span class="or">or</span><span class="row rl">REAL</span></div>
+    <div class="tag" style="font-size:14px;margin-top:14px;font-weight:700">10 emails. Can you spot the phish?</div>
   </div>
   <div class="menu-card" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;margin:0 auto">
     <button class="btn btn-green btn-start" onclick="UI.joinSetup()">JOIN GAME</button>
