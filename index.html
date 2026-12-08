@@ -266,11 +266,13 @@ body.playing #decor{opacity:.2}
 #v-game.on{display:flex}
 .stage .mailbody{padding-top:16px!important}
 .stage .mailhead{border-bottom:1px solid #e3dcf6}
-#bubbles .bub{position:absolute;width:76px;text-align:center;animation:bfloat 7s ease-in-out infinite,bpop .5s ease-out backwards}
-#bubbles .bub .bc{width:62px;height:62px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 28%,#f3e8ff,#a78bfa 60%,#7c4dff);box-shadow:0 6px 18px rgba(124,77,255,.55),inset 0 -4px 8px rgba(76,29,149,.35);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.7)}
-#bubbles .bub .bc img{width:34px;height:34px}
-#bubbles .bub .bn{margin-top:5px;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(23,10,61,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@keyframes bfloat{0%,100%{transform:translate(0,0)}25%{transform:translate(10px,-14px)}50%{transform:translate(-8px,-6px)}75%{transform:translate(6px,-18px)}}
+#bubbles{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:6px 4px;overflow-y:auto;padding:10px 14px 14px;--bs:62px}
+#bubbles.m{--bs:50px}#bubbles.s{--bs:40px}
+#bubbles .bub{position:relative;width:calc(var(--bs) + 22px);text-align:center;animation:bfloat 7s ease-in-out infinite,bpop .5s ease-out backwards}
+#bubbles .bub .bc{width:var(--bs);height:var(--bs);margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 28%,#f3e8ff,#a78bfa 60%,#7c4dff);box-shadow:0 4px 12px rgba(124,77,255,.55),inset 0 -3px 6px rgba(76,29,149,.35);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.7)}
+#bubbles .bub .bc img{width:calc(var(--bs)*.55);height:calc(var(--bs)*.55)}
+#bubbles .bub .bn{margin-top:3px;font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(23,10,61,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes bfloat{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-4px)}50%{transform:translate(-2px,-2px)}75%{transform:translate(1px,-5px)}}
 @keyframes bpop{from{opacity:0;transform:scale(.2)}to{opacity:1}}
 .stage .mailbody{line-height:1.42}
 .stage .mailbody .lnk{padding:5px 10px;margin:1px 0;font-size:12.5px;border-radius:8px}
@@ -391,7 +393,7 @@ body.playing #decor{opacity:.2}
 <div class="view" id="v-lobbywait" style="text-align:center;justify-content:flex-start;padding-top:9vh;overflow:hidden">
   <div class="brand" style="font-size:34px;margin-bottom:10px"><span style="color:#fff">YOU'RE IN!</span></div>
   <div style="color:#e9ddff;font-size:15px;font-weight:700;line-height:1.4;max-width:300px;margin:0 auto">Waiting for the host. Warm up those detective eyes!</div>
-  <div id="bubbles" style="position:relative;flex:1;min-height:200px;margin:10px -18px 0"></div>
+  <div id="bubbles" style="flex:1;min-height:0;margin:10px -18px 0"></div>
 </div>
 
 <!-- WAITING -->
@@ -729,9 +731,6 @@ function renderBubbles(list){
       let h=0; for(const c of p.id) h=(h*31+c.charCodeAt(0))>>>0;
       const n=Object.keys(BUBS).length;
       const el=document.createElement('div'); el.className='bub';
-      const cols=3, slot=n%cols*(100/cols)+ (100/cols/2);
-      el.style.left='calc('+(slot+((h%16)-8)*.6)+'% - 38px)';
-      el.style.top=(Math.floor(n/cols)*130+((h>>4)%40))+'px';
       el.style.animationDelay=(-(h%70)/10)+'s,0s'; el.style.animationDuration=(6+(h%5))+'s,.5s';
       el.innerHTML='<div class="bc">'+E(p.avatar)+'</div><div class="bn"></div>';
       el.querySelector('.bn').textContent=p.name;
@@ -739,6 +738,7 @@ function renderBubbles(list){
     }
   });
   Object.keys(BUBS).forEach(id=>{ if(!ids[id]){ BUBS[id].remove(); delete BUBS[id]; } });
+  const n=Object.keys(BUBS).length; box.className=n>12?'s':n>6?'m':'';
 }
 function showLobbyWaiting(){ show('v-lobbywait'); renderBubbles([{id:Player.id,name:Player.name,avatar:Player.avatar}]); }
 let tipTimer=null;
@@ -860,4 +860,4 @@ window.addEventListener('load', async ()=>{
 });
 </script>
 </body>
-</html>
+  </html>
