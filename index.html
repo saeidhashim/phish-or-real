@@ -133,7 +133,7 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
 .streak.bump{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .path{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px;position:relative}
 .path:before{content:"";position:absolute;left:8px;right:8px;top:50%;height:4px;background:var(--line);border-radius:4px;transform:translateY(-50%)}
-.path i{position:relative;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:all .3s cubic-bezier(.2,1.6,.4,1)}
+
 .path i.cur{border-color:var(--purple);background:var(--purple);transform:scale(1.5);box-shadow:0 0 0 4px rgba(124,77,255,.2)}
 .path i.ok{background:#8b5cf6;border-color:#8b5cf6}
 .path i.bad{background:#2e1065;border-color:#2e1065}
@@ -165,21 +165,113 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
 .pod .pname{font-size:24px}.pod.first .pname{font-size:30px}
 .pod .step{width:190px}
 
+
+/* ===== GAMEY LAYER ===== */
+:root{--txt:#fff;--dim:#d9ccff;--faint:#b8a5f0;--cyan:#d8c8ff;--line:#4b2a96}
+body{background:radial-gradient(ellipse 120% 60% at 50% -10%,#6d3fe0 0%,transparent 60%),linear-gradient(180deg,#2b1166,#170a3d) fixed;color:#fff}
+.card,.reveal,.board,.ptile,.toast,.mailcard,.pill,.brow{--txt:#372c56;--dim:#6f6392;--faint:#9a8dbc;--cyan:#7c4dff;--line:#ded4f7;color:var(--txt)}
+.brand .ph{color:#fff;text-shadow:0 4px 0 #5b21b6,0 0 24px rgba(196,181,253,.7)}.brand .rl{color:#c4b5fd;text-shadow:0 4px 0 #3b1a85}.brand .or{color:#b8a5f0}
+.drum{color:#e9d5ff}.pod.first .pstat{color:#fff}.pod .pstat{color:#d9ccff}
+.view{position:relative;z-index:1}
+/* framed panels */
+.card,.board{border:4px solid #c4b5fd;border-radius:26px;box-shadow:0 0 0 3px #5b21b6,0 14px 0 -2px #3b1a85,0 22px 40px rgba(10,0,40,.45),inset 0 3px 0 rgba(255,255,255,.9),inset 0 -6px 0 rgba(124,77,255,.12);position:relative}
+.card:before,.card:after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#a78bfa);box-shadow:0 1px 0 #5b21b6}
+.card:before{left:10px}.card:after{right:10px}
+/* glossy chunky buttons */
+.btn{border:3px solid rgba(255,255,255,.55);border-bottom-width:3px;border-radius:20px;text-shadow:0 2px 0 rgba(46,16,101,.45);box-shadow:0 7px 0 #3b1a85,0 12px 18px rgba(10,0,40,.4),inset 0 -6px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35)}
+.btn-green{background:linear-gradient(180deg,#a78bfa,#7c4dff 55%,#6d3fe0)}
+.btn-ghost{background:linear-gradient(180deg,#fff,#e9e1fb);color:#5b21b6;text-shadow:none;border-color:#fff;box-shadow:0 7px 0 #b9a6ee,0 12px 18px rgba(10,0,40,.35),inset 0 -5px 0 rgba(124,77,255,.15)}
+.btn-ghost:before{display:block;opacity:.7}
+.btn-phish{background:linear-gradient(180deg,#6d28d9,#4c1d95 60%,#3b1a85);box-shadow:0 8px 0 #1e0a52,0 14px 20px rgba(10,0,40,.5),inset 0 -6px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.25)}
+.btn-real{background:linear-gradient(180deg,#d8b4fe,#a855f7 55%,#9333ea);box-shadow:0 8px 0 #6b21a8,0 14px 20px rgba(10,0,40,.5),inset 0 -6px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.45)}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 #3b1a85,inset 0 -3px 0 rgba(0,0,0,.16)}
+.btn-start{font-size:28px;min-height:84px;letter-spacing:2px;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(196,181,253,0))}50%{filter:drop-shadow(0 0 16px rgba(196,181,253,.9))}}
+.rbtn{width:52px;height:52px;min-height:52px;padding:0;border-radius:16px;font-size:24px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.rbtn{width:52px}
+/* banner */
+.banner{position:relative;display:inline-block;padding:10px 38px;font-weight:900;font-size:22px;letter-spacing:3px;color:#fff;background:linear-gradient(180deg,#8b5cf6,#5b21b6);border:3px solid #ddd0ff;border-radius:16px;text-shadow:0 3px 0 #3b1a85;box-shadow:0 6px 0 #2e1065,inset 0 3px 0 rgba(255,255,255,.35)}
+.banner:before,.banner:after{content:"";position:absolute;top:50%;width:22px;height:22px;background:#5b21b6;border:3px solid #ddd0ff;transform:translateY(-35%) rotate(45deg);z-index:-1}
+.banner:before{left:-12px}.banner:after{right:-12px}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#3b1a85,#2a1166);border:3px solid #b79aff;border-radius:99px;padding:4px 12px 4px 6px;font-weight:800;font-size:15px;color:#fff;box-shadow:0 3px 0 #170a3d,inset 0 2px 0 rgba(255,255,255,.22)}
+.chip svg{width:22px;height:22px}
+.chip.timer b{font-family:ui-monospace,monospace;min-width:42px;text-align:right}
+.streak{color:#e9d5ff}
+.topbar{align-items:center;gap:6px;margin-bottom:10px}
+/* level path islands */
+.path{margin:0 0 10px;align-items:flex-end;height:54px}
+.path:before{top:auto;bottom:16px;transform:none;height:0;border-top:3px dotted rgba(196,181,253,.55);background:none}
+.isl{position:relative;width:32px;height:50px;display:block;flex-shrink:0;animation:float 3.2s ease-in-out infinite}
+.isl:nth-child(odd){animation-delay:-1.4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.isl svg{position:absolute;left:0;bottom:0;width:32px;height:38px}
+.isl .rock{fill:#6d4bc0}.isl .top{fill:#a78bfa;stroke:#e9d5ff;stroke-width:1.5}
+.isl em{position:absolute;left:0;right:0;bottom:19px;text-align:center;font-style:normal;font-size:11px;font-weight:900;color:#2e1065}
+.isl .st{position:absolute;left:7px;top:0;width:18px;height:18px;opacity:.28;transition:all .4s cubic-bezier(.2,1.8,.4,1);transform:scale(.8)}
+.isl.ok .st{opacity:1;transform:scale(1.15)}
+.isl.ok .top{fill:#f3e8ff}.isl.bad .rock{fill:#2e1065}.isl.bad .top{fill:#5b21b6;stroke:#8b5cf6}.isl.bad em{color:#e9d5ff}
+.isl.cur{animation:float 1.4s ease-in-out infinite;filter:drop-shadow(0 0 8px #e9d5ff)}.isl.cur .top{fill:#fff}
+/* segmented timer with icon */
+.barrow{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.barrow .bico{width:30px;height:30px;flex-shrink:0}
+.timerbar{height:18px;background:rgba(255,255,255,.14);border:3px solid #b79aff;border-radius:99px;margin:0;flex:1;padding:0;-webkit-mask-image:none;position:relative}
+.timerbar>div{background:linear-gradient(180deg,#e9d5ff,#a78bfa 55%,#7c4dff)}
+.timerbar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 3px),#2a1166 calc(10% - 3px),#2a1166 10%);pointer-events:none}
+/* mail card framed */
+.mailcard{border:4px solid #c4b5fd;border-radius:22px;box-shadow:0 0 0 3px #5b21b6,0 10px 0 -2px #3b1a85,0 18px 30px rgba(10,0,40,.4)}
+/* decor */
+#decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#decor svg{position:absolute;opacity:.85}
+.tw{animation:tw 2.6s ease-in-out infinite}.tw2{animation:tw 3.4s ease-in-out -1s infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.drift{animation:drift 7s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+body.playing #decor{opacity:.35}
+/* countdown ring */
+#cd .ring{position:relative;width:240px;height:240px;display:flex;align-items:center;justify-content:center}
+#cd .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#cd .ring circle.bg{stroke:rgba(255,255,255,.2)}
+#cd .ring circle.fg{stroke:#fff;stroke-dasharray:691;stroke-dashoffset:0;animation:ring 1s linear infinite;stroke-linecap:round}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:691}}
+#cd .num{font-size:130px}
+/* result panel */
+.rewards{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rw{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#3b1a85,#2a1166);border:3px solid #8b5cf6;border-radius:14px;padding:8px 14px;color:#fff;font-weight:800;font-size:16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.16)}
+.rw svg{width:26px;height:26px;flex-shrink:0}.rw span{flex:1;text-align:left;color:#d9ccff;font-weight:700}.rw b{font-family:ui-monospace,monospace;font-size:18px}
+.rw{animation:slideIn .4s ease both}.rw:nth-child(2){animation-delay:.15s}.rw:nth-child(3){animation-delay:.3s}.rw:nth-child(4){animation-delay:.45s}
+.tag{color:#d9ccff}
+.menu-card{display:flex;flex-direction:column;gap:16px;padding:26px 22px 28px}
+.how li{margin:8px 0 8px 18px;font-size:15px;line-height:1.45;text-align:left}
+.pill{background:linear-gradient(180deg,#fff,#efe9fc)}
+.view.wide .card:before,.view.wide .card:after{display:none}
+
 @media (max-width:900px){ .hostgrid{grid-template-columns:1fr} .view.wide{padding:16px} }
 </style>
 </head>
 <body>
+<div id="decor" aria-hidden="true">
+<svg class="tw" style="left:8%;top:9%" width="26" height="26" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#e9d5ff"/></svg>
+<svg class="tw2" style="right:10%;top:16%" width="18" height="18" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#c4b5fd"/></svg>
+<svg class="tw" style="left:82%;top:62%" width="22" height="22" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#fff"/></svg>
+<svg class="tw2" style="left:6%;top:70%" width="20" height="20" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#c4b5fd"/></svg>
+<svg class="drift" style="right:6%;top:34%" width="86" height="86" viewBox="0 0 90 90"><circle cx="45" cy="45" r="26" fill="#8b5cf6"/><circle cx="38" cy="38" r="9" fill="#a78bfa"/><ellipse cx="45" cy="48" rx="42" ry="10" fill="none" stroke="#e9d5ff" stroke-width="5" transform="rotate(-18 45 48)" opacity=".9"/></svg>
+<svg class="drift" style="left:4%;top:38%;animation-delay:-3s" width="64" height="76" viewBox="0 0 60 72"><path d="M30 2c9 10 12 24 10 38H20C18 26 21 12 30 2z" fill="#e9d5ff"/><circle cx="30" cy="24" r="6" fill="#5b21b6"/><path d="M20 40l-10 14 12-4zM40 40l10 14-12-4z" fill="#a78bfa"/><path d="M24 44h12l-6 20z" fill="#c4b5fd"/></svg>
+<svg class="drift" style="left:70%;top:82%;animation-delay:-5s" width="56" height="64" viewBox="0 0 56 64"><path d="M28 2l22 8v18c0 16-10 28-22 34C16 56 6 44 6 28V10z" fill="#7c4dff" stroke="#e9d5ff" stroke-width="3"/><rect x="19" y="26" width="18" height="14" rx="3" fill="#fff"/><path d="M22 26v-4a6 6 0 0112 0v4" stroke="#fff" stroke-width="3" fill="none"/></svg>
+</div>
 
 <!-- LANDING -->
 <div class="view on" id="v-landing" style="justify-content:center">
-  <div style="text-align:center;margin-bottom:34px">
-    <div class="mascot" id="m-landing" style="margin-bottom:6px"></div>
-    <div class="brand" style="font-size:34px"><span class="ph">PHISH</span> <span class="or">or</span> <span class="rl">REAL</span></div>
-    <div style="color:var(--dim);font-size:13px;margin-top:8px">10 emails. Can you spot the fish? Let's go!</div>
+  <div style="text-align:center;margin-bottom:30px">
+    <div class="mascot" id="m-landing" style="margin-bottom:10px"></div>
+    <div class="brand" style="font-size:44px;line-height:1.05"><span class="ph">PHISH</span><br><span class="or">or</span> <span class="rl">REAL</span></div>
+    <div class="tag" style="font-size:14px;margin-top:14px;font-weight:700">10 emails. Can you spot the fish?</div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:12px">
-    <button class="btn btn-green" onclick="UI.hostSetup()"><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI0NDRDZERCIgZD0iTTM2IDIyYzAgMi4yMDktMS43OTEgNC00IDRINGMtMi4yMDkgMC00LTEuNzkxLTQtNFY0YzAtMi4yMDkgMS43OTEtNCA0LTRoMjhjMi4yMDkgMCA0IDEuNzkxIDQgNHYxOHoiLz48cGF0aCBmaWxsPSIjNURBREVDIiBkPSJNNCA0aDI4djE4SDR6Ii8+PHBhdGggZmlsbD0iI0NDRDZERCIgZD0iTTEzIDI2aDEwdjZIMTN6Ii8+PHBhdGggZmlsbD0iIzlBQUFCNCIgZD0iTTEzIDI2aDEwdjJIMTN6Ii8+PHBhdGggZmlsbD0iI0UxRThFRCIgZD0iTTM2IDMzYzAtMS42NTctMS4zNDMtMy0zLTNIM2MtMS42NTcgMC0zIDEuMzQzLTMgM3MxLjM0MyAzIDMgM2gzMGMxLjY1NyAwIDMtMS4zNDMgMy0zeiIvPjxwYXRoIGZpbGw9IiNGNUY4RkEiIGQ9Ik0zIDMyaDJ2Mkgzem00IDBoMnYySDd6bTQgMGgydjJoLTJ6bTQgMGgydjJoLTJ6bTQgMGgydjJoLTJ6bTQgMGgydjJoLTJ6bTQgMGgydjJoLTJ6bTQgMGgydjJoLTJ6Ii8+PC9zdmc+" alt=""> Host a game (projector)</button>
-    <button class="btn btn-ghost" onclick="UI.joinSetup()"><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iIzMxMzczRCIgZD0iTTExIDM2cy00IDAtNC00VjRzMC00IDQtNGgxNHM0IDAgNCA0djI4czAgNC00IDRIMTF6Ii8+PHBhdGggZmlsbD0iIzU1QUNFRSIgZD0iTTkgNWgxOHYyNkg5eiIvPjwvc3ZnPg==" alt=""> Join as player</button>
+  <div class="card menu-card">
+    <div style="text-align:center;margin:-46px 0 -2px"><span class="banner">MENU</span></div>
+    <button class="btn btn-green btn-start" onclick="UI.joinSetup()">JOIN GAME</button>
+    <button class="btn btn-ghost" onclick="UI.hostSetup()">HOST A GAME</button>
+    <button class="btn btn-ghost" style="min-height:48px;font-size:15px;padding:10px" onclick="$('how').classList.add('on')">HOW TO PLAY</button>
   </div>
 </div>
 
@@ -188,7 +280,8 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
   <div style="text-align:center;margin-bottom:26px">
     <div class="brand" style="font-size:26px"><span class="ph">PHISH</span> <span class="or">or</span> <span class="rl">REAL</span></div>
   </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+  <div class="card" style="display:flex;flex-direction:column;gap:14px;padding-top:30px">
+    <div style="text-align:center;margin:-48px 0 4px"><span class="banner">JOIN</span></div>
     <div>
       <div class="label">ROOM CODE</div>
       <input id="j-code" class="mono" maxlength="6" placeholder="ABC123" style="text-align:center;font-size:26px;font-weight:800;letter-spacing:10px;text-transform:uppercase;color:var(--cyan)">
@@ -198,7 +291,7 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
       <input id="j-name" maxlength="16" placeholder="Your name">
     </div>
 <div id="j-avatars" style="display:none"></div>
-    <button class="btn btn-green" id="j-go" onclick="Net.join()">JOIN GAME →</button>
+    <button class="btn btn-green btn-start" id="j-go" onclick="Net.join()">LET'S GO!</button>
     <div id="j-status" style="text-align:center;color:var(--faint);font-size:12.5px;min-height:16px"></div>
   </div>
 </div>
@@ -222,7 +315,7 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
         <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--dim)"><span><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iIzg4OTlBNiIgZD0iTTUgMzZjLTEuMTA0IDAtMi0uODk2LTItMlYzYzAtMS4xMDQuODk2LTIgMi0yczIgLjg5NiAyIDJ2MzFjMCAxLjEwNC0uODk2IDItMiAyeiIvPjxwYXRoIGZpbGw9IiNBQUI4QzIiIGQ9Ik01IDFjLTEuMTA1IDAtMiAuODk1LTIgMnYzMWMwIC4yNzYuMjI0LjUuNS41cy41LS4yMjQuNS0uNVY0LjQxNEM0IDMuNjMzIDQuNjMzIDMgNS40MTQgM0g3YzAtMS4xMDUtLjg5NS0yLTItMnoiLz48cGF0aCBmaWxsPSIjODg5OUE2IiBkPSJNNSAzNmMtMS4xMDQgMC0yLS44OTYtMi0yVjNjMC0xLjEwNC44OTYtMiAyLTJzMiAuODk2IDIgMnYzMWMwIDEuMTA0LS44OTYgMi0yIDJ6Ii8+PHBhdGggZmlsbD0iI0FBQjhDMiIgZD0iTTUgMWMtMS4xMDUgMC0yIC44OTUtMiAydjMxYzAgLjI3Ni4yMjQuNS41LjVzLjUtLjIyNC41LS41VjQuNDE0QzQgMy42MzMgNC42MzMgMyA1LjQxNCAzSDdjMC0xLjEwNS0uODk1LTItMi0yeiIvPjxwYXRoIGZpbGw9IiMzMTM3M0QiIGQ9Ik0zMi4zOTYgMy4wODJDMzAuNzMyIDIuMzYzIDI4Ljk1OSAyLjAwNiAyNyAxLjk3NGwtMS4zNzUuMzhMMjEgM2wtMS0uMTI4Yy0uMjM3LjA1MS0uNDc2LjA5OS0uNzExLjE1LTIuMTY5LjQ2OS00LjIzLjg5NC02LjI4OS45ODJMMTIgNSA2IDR2MTloNmwxIDJoLjA3N2MyLjI0NC0uMDk2IDQuNDcyLS41NTYgNi42MzMtMS4wMjJsLjI5LS4wNjEuNjQ2LS42NDUgNS40MzgtLjcwOC45MTYuNDFjMS42OC4wMzIgMy4xOTMuMzM1IDQuNjA0Ljk0NC4zMDkuMTMzLjY2NS4xMDMuOTQ1LS4wODIuMjgyLS4xODYuNDUxLS40OTkuNDUxLS44MzZWNGMwLS4zOTktLjIzNy0uNzYtLjYwNC0uOTE4eiIvPjxwYXRoIGZpbGw9IiNFMUU4RUQiIGQ9Ik0xMyA0LjAwNGMtLjIzOS4wMS0uNDc4LjAzNS0uNzE3LjAzNS0xLjc5NyAwLTMuMzk2LS4zMTMtNC44ODctLjk1Ny0uMzA4LS4xMzUtLjY2NS0uMTAzLS45NDUuMDgzQzYuMTY5IDMuMzQ5IDYgMy42NjQgNiA0djZzMy4yOTIgMSA3IDFWNC4wMDR6TTIwIDEwcy0zLjc1IDEtNyAxdjdjMyAwIDctMSA3LTF2LTd6bTctMVYxLjk3NGMtLjA5Ni0uMDAyLS4xODYtLjAxMy0uMjgzLS4wMTMtMi4yNjcgMC00LjUyMS40NDItNi43MTcuOTExVjEwczIuMTY3LTEgNy0xek02LjYwNCAyMy45MThjMS41LjY0OCAzLjA5Ljk5MyA0LjgyIDEuMDgySDEzdi03Yy00LjE2NyAwLTctMS03LTF2NmMwIC4zOTkuMjM3Ljc2LjYwNC45MTh6TTIwIDE3djYuOTE2YzIuMzEzLS40OTkgNC41MTEtLjk1NSA2LjcxNy0uOTU1LjA5NyAwIC4xODcuMDExLjI4My4wMTNWMTZjLTQuNSAwLTcgMS03IDF6bTctMWMyLjY3NiAwIDQuODIuNTYgNiAuOTU0VjkuOTA4QzMxLjg1MyA5LjUyNyAyOS43NjkgOSAyNyA5djd6Ii8+PC9zdmc+" style="height:20px;width:20px;vertical-align:-3px" alt=""> Game cap</span><b style="color:var(--txt)" id="h-capleft">20:00</b></div>
         <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--dim)"><span><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI0ZGQUMzMyIgZD0iTTUuMTIzIDVoNkMxMi4yMjcgNSAxMyA0Ljg5NiAxMyA2VjRjMC0xLjEwNC0uNzczLTItMS44NzctMmgtOGMtMiAwLTMuNTgzIDIuMTI1LTMgNSAwIDAgMS43OTEgOS4zNzUgMS45MTcgOS45NThDMi4zNzMgMTguNSA0LjE2NCAyMCA2LjA4MSAyMGg2Ljk1OGMxLjEwNSAwLS4wMzktMS44OTYtLjAzOS0zdi0yYzAgMS4xMDQtLjc3MyAyLTEuODc3IDJoLTRjLTEuMTA0IDAtMS44MzMtMS4wNDItMi0yUzMuNTM5IDcuNjY3IDMuNTM5IDcuNjY3QzMuMjA2IDUuNzUgNC4wMTggNSA1LjEyMyA1em0yNS44MTIgMGgtNkMyMy44MzEgNSAyMiA0Ljg5NiAyMiA2VjRjMC0xLjEwNCAxLjgzMS0yIDIuOTM1LTJoOGMyIDAgMy41ODQgMi4xMjUgMyA1IDAgMC0xLjYzMyA5LjQxOS0xLjc3MSAxMC0uMzU0IDEuNS0yLjA0MiAzLTQgM2gtNy4xNDZDMjEuOTE0IDIwIDIyIDE4LjEwNCAyMiAxN3YtMmMwIDEuMTA0IDEuODMxIDIgMi45MzUgMmg0YzEuMTA0IDAgMS44MzQtMS4wNDIgMi0yczEuNTg0LTcuMzMzIDEuNTg0LTcuMzMzQzMyLjg1MSA1Ljc1IDMyLjA0IDUgMzAuOTM1IDV6TTIwLjgzMiAyMmMwLTYuOTU4LTIuNzA5IDAtMi43MDkgMHMtMy02Ljk1OC0zIDAtMy4yOTEgMTAtMy4yOTEgMTBoMTIuMjkyYy0uMDAxIDAtMy4yOTItMy4wNDItMy4yOTItMTB6Ii8+PHBhdGggZmlsbD0iI0ZGQ0M0RCIgZD0iTTI5LjEyMyA2LjU3N2MwIDYuNzc1LTYuNzcgMTguMTkyLTExIDE4LjE5Mi00LjIzMSAwLTExLTExLjQxNy0xMS0xOC4xOTIgMC01LjE5NSAxLTYuMzE5IDMtNi4zMTkgMS4zNzQgMCA2LjAyNS0uMDI3IDgtLjAyN2w3LS4wMDFjMi45MTctLjAwMSA0IC42ODQgNCA2LjM0N3oiLz48cGF0aCBmaWxsPSIjQzE2OTRGIiBkPSJNMjcgMzNjMCAxLjEwNC4yMjcgMi0uODc3IDJoLTE2QzkuMDE4IDM1IDkgMzQuMTA0IDkgMzN2LTFjMC0xLjEwNCAxLjE2NC0yIDIuMjA2LTJoMTMuOTE3YzEuMDQyIDAgMS44NzcuODk2IDEuODc3IDJ2MXoiLz48cGF0aCBmaWxsPSIjQzE2OTRGIiBkPSJNMjkgMzQuNjI1YzAgLjc2LjE2NSAxLjM3NS0xLjI1MiAxLjM3NUg4LjQ5OEM3LjIwNiAzNiA3IDM1LjM4NSA3IDM0LjYyNXYtLjI1QzcgMzMuNjE1IDcuNzM4IDMzIDguNDk4IDMzaDE5LjI1Yy43NTkgMCAxLjI1Mi42MTUgMS4yNTIgMS4zNzV2LjI1eiIvPjwvc3ZnPg==" style="height:20px;width:20px;vertical-align:-3px" alt=""> Ranking</span><b style="color:var(--txt)">Correct, then fastest</b></div>
       </div>
-      <button class="btn btn-green" id="h-start" style="font-size:30px;padding:26px;min-height:96px;border-radius:26px" onclick="Host.start()"><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iIzNCODhDMyIgZD0iTTM2IDMyYzAgMi4yMDktMS43OTEgNC00IDRINGMtMi4yMDkgMC00LTEuNzkxLTQtNFY0YzAtMi4yMDkgMS43OTEtNCA0LTRoMjhjMi4yMDkgMCA0IDEuNzkxIDQgNHYyOHoiLz48cGF0aCBmaWxsPSIjRkZGIiBkPSJNOCA3bDIyIDExTDggMjl6Ii8+PC9zdmc+" style="height:20px;width:20px;vertical-align:-3px" alt=""> START GAME</button>
+      <button class="btn btn-green btn-start" id="h-start" style="font-size:34px;padding:26px;min-height:104px;border-radius:28px" onclick="Host.start()"><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iIzNCODhDMyIgZD0iTTM2IDMyYzAgMi4yMDktMS43OTEgNC00IDRINGMtMi4yMDkgMC00LTEuNzkxLTQtNFY0YzAtMi4yMDkgMS43OTEtNCA0LTRoMjhjMi4yMDkgMCA0IDEuNzkxIDQgNHYyOHoiLz48cGF0aCBmaWxsPSIjRkZGIiBkPSJNOCA3bDIyIDExTDggMjl6Ii8+PC9zdmc+" style="height:20px;width:20px;vertical-align:-3px" alt=""> START GAME</button>
       <button class="btn btn-rose" id="h-end" style="display:none" onclick="Host.end(true)">END &amp; SHOW RESULTS</button>
       
       <div id="h-status" style="text-align:center;color:var(--faint);font-size:12.5px"></div>
@@ -240,13 +333,12 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
 <!-- GAME -->
 <div class="view" id="v-game">
   <div class="topbar">
-    <div class="mono" style="font-size:12px;color:var(--dim);letter-spacing:2px">MAIL <b id="g-n" style="color:var(--txt)">1</b>/10</div>
-    <div class="mono" id="g-timer" style="font-size:15px;font-weight:700;color:var(--purple)"><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iIzI5MkYzMyIgZD0iTTE2IDVoNHYzaC00eiIvPjxwYXRoIGZpbGw9IiM4ODk5QTYiIGQ9Ik0yMiAxaC04Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMmg4YzEuMSAwIDItLjkgMi0ycy0uOS0yLTItMnptNi4xODQgMTAuNTA3bC0xLjUwNC0xLjMxOGMtLjgyNy0uNzI1LS45MTEtMS45OTUtLjE4Ni0yLjgyMi43MjUtLjgyNyAxLjk5NS0uOTExIDIuODIyLS4xODZsMS41MDQgMS4zMThjLjgyNy43MjUuOTExIDEuOTk1LjE4NiAyLjgyMi0uNzI1LjgyNy0xLjk5NS45MTEtMi44MjIuMTg2eiIvPjxjaXJjbGUgZmlsbD0iI0Y1RjhGQSIgY3g9IjE4IiBjeT0iMjEiIHI9IjExIi8+PHBhdGggZmlsbD0iIzY2NzU3RiIgZD0iTTE4IDdDMTAuMjY4IDcgNCAxMy4yNjggNCAyMXM2LjI2OCAxNCAxNCAxNCAxNC02LjI2OCAxNC0xNFMyNS43MzIgNyAxOCA3em0wIDI1Yy02LjA2NSAwLTExLTQuOTM1LTExLTExczQuOTM1LTExIDExLTExIDExIDQuOTM1IDExIDExLTQuOTM1IDExLTExIDExeiIvPjxwYXRoIGZpbGw9IiMyOTJGMzMiIGQ9Ik0yNyAyMkgxN2MtLjU1MiAwLTEtLjQ0Ny0xLTFzLjQ0OC0xIDEtMWgxMGMuNTUzIDAgMSAuNDQ3IDEgMXMtLjQ0NyAxLTEgMXoiLz48Y2lyY2xlIGZpbGw9IiMyOTJGMzMiIGN4PSIxOCIgY3k9IjEyIiByPSIxIi8+PGNpcmNsZSBmaWxsPSIjMjkyRjMzIiBjeD0iMTgiIGN5PSIzMCIgcj0iMSIvPjxjaXJjbGUgZmlsbD0iIzI5MkYzMyIgY3g9IjEyIiBjeT0iMTUiIHI9IjEiLz48Y2lyY2xlIGZpbGw9IiMyOTJGMzMiIGN4PSIyNCIgY3k9IjI3IiByPSIxIi8+PGNpcmNsZSBmaWxsPSIjMjkyRjMzIiBjeD0iOSIgY3k9IjIxIiByPSIxIi8+PGNpcmNsZSBmaWxsPSIjMjkyRjMzIiBjeD0iMjQiIGN5PSIxNSIgcj0iMSIvPjxwYXRoIGZpbGw9IiNERDJFNDQiIGQ9Ik0xMiAyOGMtLjI1NiAwLS41MTItLjA5OC0uNzA3LS4yOTMtLjM5MS0uMzkxLS4zOTEtMS4wMjMgMC0xLjQxNGw3LTdjLjM5MS0uMzkxIDEuMDIzLS4zOTEgMS40MTQgMHMuMzkxIDEuMDIzIDAgMS40MTRsLTcgN2MtLjE5NS4xOTUtLjQ1MS4yOTMtLjcwNy4yOTN6Ii8+PC9zdmc+" style="height:20px;width:20px;vertical-align:-3px" alt=""> 2:00</div>
+    <div class="chip">MAIL&nbsp;<b id="g-n">1</b>/10</div>
     <div class="streak" id="g-streak"></div>
-    <div class="mono" style="font-size:12px;color:var(--dim)">SCORE <b id="g-score" style="color:var(--cyan)">0</b></div>
+    <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#e9d5ff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><b id="g-score">0</b></div>
   </div>
   <div class="path" id="g-path"></div>
-  <div class="timerbar" id="g-bar"><div style="width:100%"></div></div>
+  <div class="barrow"><svg class="bico" viewBox="0 0 30 30"><circle cx="15" cy="16" r="12" fill="#e9d5ff" stroke="#fff" stroke-width="2"/><path d="M15 9v7l5 3" stroke="#5b21b6" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="11" y="1" width="8" height="4" rx="2" fill="#c4b5fd"/></svg><div class="timerbar" id="g-bar"><div style="width:100%"></div></div><span class="mono" id="g-timer" style="font-size:15px;font-weight:800;color:#fff;min-width:62px;text-align:right">2:00</span></div>
   <div class="mailcard">
     <div class="mailhead">
       <div style="display:flex;gap:11px;align-items:center">
@@ -269,7 +361,7 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
 <!-- WAITING -->
 <div class="view" id="v-waiting" style="justify-content:center;align-items:center;text-align:center">
   <div style="font-size:56px;margin-bottom:14px" id="w-avatar"></div>
-  <div class="brand" style="font-size:24px;margin-bottom:6px"><span style="color:var(--purple)">ALL 10 JUDGED!</span></div>
+  <div class="brand" style="font-size:24px;margin-bottom:6px"><span style="color:#fff">ALL 10 JUDGED!</span></div>
   <div style="color:var(--dim);font-size:14px;margin-bottom:26px" id="w-sub">You finished in <b class="mono" style="color:var(--cyan)" id="w-time">--:--</b></div>
   <div class="card" style="width:100%;display:flex;flex-direction:column;gap:14px">
     <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--dim)"><span>Players finished</span><b class="mono" style="color:var(--txt)" id="w-prog">- / -</b></div>
@@ -319,7 +411,10 @@ img.emoji,.av img{filter:grayscale(1) sepia(1) hue-rotate(228deg) saturate(3.2) 
   </div>
 </div>
 
-<div id="cd"><div class="mascot" id="cd-m"></div><div class="num" id="cd-n">3</div><div class="sub">Get ready, detective!</div></div>
+<div id="cd"><div class="mascot" id="cd-m"></div><div class="ring"><svg viewBox="0 0 240 240"><circle class="bg" cx="120" cy="120" r="110" fill="none" stroke-width="12"/><circle class="fg" cx="120" cy="120" r="110" fill="none" stroke-width="12"/></svg><div class="num" id="cd-n">3</div></div><div class="sub">Get ready, detective!</div></div>
+<div class="overlay" id="how"><div class="reveal how"><div class="banner" style="margin-bottom:14px">HOW TO PLAY</div>
+<ul class="how"><li>You get 10 emails, the same for everyone.</li><li>Tap <b>PHISH</b> if it is a scam, <b>REAL</b> if it is genuine.</li><li>2 minutes per email. Read the sender and the link.</li><li>Most correct wins. Ties go to the fastest.</li></ul>
+<button class="btn btn-green" style="margin-top:14px" onclick="$('how').classList.remove('on')">GOT IT</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="peerjs.min.js"></script>
@@ -345,7 +440,7 @@ const E = cp => `<img class="emoji" src="${EMOJI[cp]}" alt="">`;
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const fmt = ms => { const s=Math.max(0,Math.round(ms/1000)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600); }
-function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $(id).classList.add('on'); }
+function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $(id).classList.add('on'); document.body.classList.toggle('playing', id==='v-game'); }
 async function loadMails(){ const r = await fetch('game10.json'); const j = await r.json(); MAILS = j.mails; }
 function mailClock(i){ return String(9 + Math.floor(i*7/10)).padStart(2,'0') + ':' + String((14 + i*7) % 60).padStart(2,'0'); }
 
@@ -357,6 +452,7 @@ const ICO={
 };
 function stars(n,sz){sz=sz||30;return '<span class="stars">'+[0,1,2].map(i=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" style="animation:pop .5s cubic-bezier(.2,1.6,.4,1) ${.3+i*.25}s both"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="${i<n?'#a78bfa':'#ded4f7'}" stroke="${i<n?'#5b21b6':'#c4b5fd'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`).join('')+'</span>';}
 const starsFor=c=>c>=9?3:c>=6?2:c>=3?1:0;
+function ISL(n){ return `<b class="isl"><svg viewBox="0 0 32 38"><path class="rock" d="M3 15h26l-5 13q-3 8-8 8t-8-8z"/><ellipse class="top" cx="16" cy="14" rx="14" ry="7"/></svg><em>${n}</em><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#f3e8ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></b>`; }
 function mascot(mood,size){
   size=size||90;
   const eyes = mood==='sad'
@@ -603,10 +699,13 @@ function showPlayerResults(board){
   const me = board.findIndex(p=>p.name===Player.name);
   const rank = me+1;
   const mine = board[me];
-  $('r-mine').innerHTML = `<div class="card" style="text-align:center">
+  const SV={score:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#e9d5ff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>',streak:FLAME,time:'<svg viewBox="0 0 30 30"><circle cx="15" cy="16" r="12" fill="#e9d5ff"/><path d="M15 9v7l5 3" stroke="#5b21b6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'};
+  $('r-mine').innerHTML = `<div class="card" style="text-align:center;padding-top:34px">
+    <div style="margin:-52px 0 6px"><span class="banner">${rank===1?'YOU WIN!':rank>0&&rank<=3?'PODIUM!':'RESULT'}</span></div>
     <div style="font-size:34px">${mine?E(mine.avatar):''}</div>
-    <div style="font-weight:800;font-size:19px;margin:4px 0">${rank>0?'#'+rank:''}</div>
-    <div style="margin:6px 0">${mine?stars(starsFor(mine.correct),44):''}</div><div class="mono" style="color:var(--dim)">${mine?mine.correct+'/10 correct · '+fmt(mine.time):''}</div></div>`;
+    <div style="font-weight:900;font-size:24px;color:#5b21b6;margin:2px 0">${rank>0?'#'+rank+' of '+board.length:''}</div>
+    <div>${mine?stars(starsFor(mine.correct),44):''}</div>
+    <div class="rewards">${mine?`<div class="rw">${SV.score}<span>Correct</span><b>${mine.correct}/10</b></div><div class="rw">${SV.streak}<span>Best streak</span><b>${Game.best||0}</b></div><div class="rw">${SV.time}<span>Total time</span><b>${fmt(mine.time)}</b></div>`:''}</div></div>`;
   const medals=['1f947','1f948','1f949'];
   $('r-board').innerHTML = board.map((p,i)=>`<div class="brow ${i===me?'me':''}">
     <span class="mono" style="color:var(--faint);width:26px">${i+1}</span>${E(p.avatar)}<b style="flex:1">${esc(p.name)}</b>
@@ -633,12 +732,12 @@ const Game = {
     const t=setInterval(()=>{
       const left=Math.ceil((startAt-Date.now())/1000);
       if(left<=0){ clearInterval(t); return; }
-      if(left!==last){ last=left; n.textContent=left; n.style.animation='none'; void n.offsetWidth; n.style.animation=''; }
+      if(left!==last){ last=left; n.textContent=left; n.style.animation='none'; void n.offsetWidth; n.style.animation=''; const rg=document.querySelector('#cd .fg'); rg.style.animation='none'; void rg.offsetWidth; rg.style.animation=''; }
     },100);
   },
   showRank(){ const ov=$('ov-rank'); if(ov && this.rank && this.of>1){ const o=['th','st','nd','rd']; const r=this.rank; const suf=(r%100>=11&&r%100<=13)?'th':(o[r%10]||'th'); ov.textContent="You're "+r+suf+" of "+this.of; ov.style.display='inline-block'; } },
-  paint(n,ok){ const d=$('g-path').children[n-1]; if(d){ d.classList.remove('cur'); d.classList.add(ok?'ok':'bad'); } },
-  drawPath(n){ const el=$('g-path'); if(el.children.length!==MAILS.length) el.innerHTML=MAILS.map(()=>'<i></i>').join(''); [...el.children].forEach((d,i)=>{ if(i===n-1) d.classList.add('cur'); }); },
+  paint(n,ok){ const d=$('g-path').children[n-1]; if(d){ d.classList.remove('cur'); d.classList.add(ok?'ok':'bad'); } if(ok){ this.best=Math.max(this.best||0,this.streak); } },
+  drawPath(n){ const el=$('g-path'); if(el.children.length!==MAILS.length) el.innerHTML=MAILS.map((_,i)=>ISL(i+1)).join(''); [...el.children].forEach((d,i)=>{ if(i===n-1) d.classList.add('cur'); }); },
   showMail(n){
     this.cur = n; this.locked = false; this.drawPath(n);
     const m = MAILS[n-1];
@@ -650,11 +749,11 @@ const Game = {
     this.mailTimer = setTimeout(()=>this.answer(null), deadline - Date.now());
     this.tick = setInterval(()=>{
       const left = deadline - Date.now();
-      $('g-timer').innerHTML = E('23f1') + ' ' + fmt(left);
+      $('g-timer').textContent = fmt(left);
       const frac = left / this.perMail;
       $('g-bar').firstElementChild.style.width = Math.max(0,Math.min(100,frac*100)) + '%';
       $('g-bar').classList.toggle('hot', left < 30000);
-      $('g-timer').style.color = left < 30000 ? 'var(--plum)' : 'var(--purple)';
+      $('g-timer').style.color = left < 30000 ? '#fff' : '#e9d5ff';
       if (left<=0) clearInterval(this.tick);
     }, 200);
   },
