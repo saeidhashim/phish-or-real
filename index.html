@@ -279,6 +279,16 @@ body.playing #decor{opacity:.2}
 @media (max-height:760px){#g-avatar{width:32px!important;height:32px!important;font-size:12px!important}#v-game .btn{min-height:58px!important;font-size:21px!important;padding-top:8px!important;padding-bottom:8px!important}.stage .mailbody .lnk{font-size:11.5px;padding:4px 8px}}
 @media (max-height:700px){.stage .mailhead{padding:8px 12px 6px}.stage .mailbody{font-size:14.5px;line-height:1.5;padding:9px 12px}.stage #g-subject{font-size:15.5px;margin-top:8px}}
 .stage .mailbody::-webkit-scrollbar{width:4px}.stage .mailbody::-webkit-scrollbar-thumb{background:#c4b5fd;border-radius:4px}
+/* reveal bottom sheet */
+.overlay{align-items:flex-end!important;padding:0!important}
+.reveal{border-radius:30px 30px 0 0!important;max-width:none!important;padding:12px 22px 26px!important;border:none!important;border-top:5px solid #c4b5fd!important}
+.reveal:before{content:"";display:block;width:46px;height:5px;border-radius:9px;background:#d5c8fa;margin:0 auto 10px}
+.reveal .mascot{float:left;margin:0 12px 0 0}.reveal .mascot svg{width:64px;height:auto}
+.reveal .verdict{text-align:left;font-size:22px!important;padding-top:6px}
+.reveal .lesson{clear:both;padding-top:12px}.rankchip{display:inline-block;float:right;margin:-2px 0 0!important;font-size:12px}
+.overlay.on .reveal{animation:sheetUp .38s cubic-bezier(.2,1.2,.4,1) both}
+.overlay.on .reveal.shake{animation:sheetUp .38s cubic-bezier(.2,1.2,.4,1) both,shake .5s ease .3s both}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 </style>
 </head>
 <body>
