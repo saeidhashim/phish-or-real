@@ -247,6 +247,27 @@ body.playing #decor{opacity:.35}
 .view.wide .card:before,.view.wide .card:after{display:none}
 
 @media (max-width:900px){ .hostgrid{grid-template-columns:1fr} .view.wide{padding:16px} }
+
+/* ===== phone-in-hand mail screen (minimal) ===== */
+#v-game .path,#v-game .streak,#v-game .topbar .chip:last-child,#v-game .bico{display:none!important}
+#v-game .topbar{margin-bottom:4px;justify-content:space-between}
+#v-game .topbar .chip{font-size:13px;padding:3px 12px;min-height:0;box-shadow:none;background:rgba(255,255,255,.12);border:1px solid rgba(196,181,253,.5)}
+#v-game .barrow{margin:0 2px 8px;gap:10px}
+#v-game .timerbar{height:7px!important;border:0!important;background:rgba(255,255,255,.16)!important}
+#v-game .timerbar:after{display:none}
+#v-game #g-timer{font-size:13px}
+.stage{position:relative;overflow:hidden;flex:1;display:flex;min-height:0;margin:0 0 8px;padding:0 16px}
+.stage .phone{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;background:#241055;border:3px solid #7c5cd6;border-radius:34px;padding:10px 8px 8px;margin-bottom:46px;box-shadow:0 14px 30px rgba(10,0,40,.55),inset 0 0 0 2px #3b1a85;min-width:0}
+.stage .notch{width:64px;height:9px;border-radius:9px;background:#0f0630;margin:0 auto 8px;flex-shrink:0}
+.stage .mailcard{border:0!important;border-radius:20px!important;box-shadow:none!important;margin:0!important;flex:1;min-height:0}
+.stage .mailhead{padding:11px 14px 9px}
+.stage .mailbody{padding:13px 14px;font-size:15.5px}
+.stage .palm{position:absolute;z-index:1;left:3px;right:3px;bottom:-34px;height:100px;border-radius:70px 70px 0 0;background:linear-gradient(180deg,#c4b5fd,#9f86f0);border:3px solid #6d4bc0;border-bottom:0}
+.stage .fing{position:absolute;z-index:1;right:4px;width:34px;height:38px;border-radius:19px;background:linear-gradient(90deg,#b79aff,#a78bfa);border:3px solid #6d4bc0}
+.stage .f1{bottom:130px}.stage .f2{bottom:90px}.stage .f3{bottom:50px}
+.stage .thumb{position:absolute;z-index:3;left:8px;bottom:40px;width:36px;height:120px;border-radius:20px;background:linear-gradient(90deg,#d8c8ff,#b79aff);border:3px solid #6d4bc0;transform:rotate(-8deg);transform-origin:bottom center}
+.stage .thumb:after{content:"";position:absolute;left:5px;top:8px;width:9px;height:24px;border-radius:6px;background:rgba(255,255,255,.35)}
+body.playing #decor{opacity:.2}
 </style>
 </head>
 <body>
@@ -267,11 +288,9 @@ body.playing #decor{opacity:.35}
     <div class="brand" style="font-size:44px;line-height:1.05"><span class="ph">PHISH</span><br><span class="or">or</span> <span class="rl">REAL</span></div>
     <div class="tag" style="font-size:14px;margin-top:14px;font-weight:700">10 emails. Can you spot the fish?</div>
   </div>
-  <div class="card menu-card">
-    <div style="text-align:center;margin:-46px 0 -2px"><span class="banner">MENU</span></div>
+  <div class="menu-card" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;margin:0 auto">
     <button class="btn btn-green btn-start" onclick="UI.joinSetup()">JOIN GAME</button>
-    <button class="btn btn-ghost" onclick="UI.hostSetup()">HOST A GAME</button>
-    <button class="btn btn-ghost" style="min-height:48px;font-size:15px;padding:10px" onclick="$('how').classList.add('on')">HOW TO PLAY</button>
+    <button class="btn btn-ghost" style="min-height:64px;font-size:22px" onclick="UI.hostSetup()">CREATE GAME</button>
   </div>
 </div>
 
@@ -333,12 +352,14 @@ body.playing #decor{opacity:.35}
 <!-- GAME -->
 <div class="view" id="v-game">
   <div class="topbar">
-    <div class="chip">MAIL&nbsp;<b id="g-n">1</b>/10</div>
+    <div class="chip"><b id="g-n">1</b>/10</div>
     <div class="streak" id="g-streak"></div>
     <div class="chip"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#e9d5ff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><b id="g-score">0</b></div>
   </div>
   <div class="path" id="g-path"></div>
   <div class="barrow"><svg class="bico" viewBox="0 0 30 30"><circle cx="15" cy="16" r="12" fill="#e9d5ff" stroke="#fff" stroke-width="2"/><path d="M15 9v7l5 3" stroke="#5b21b6" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="11" y="1" width="8" height="4" rx="2" fill="#c4b5fd"/></svg><div class="timerbar" id="g-bar"><div style="width:100%"></div></div><span class="mono" id="g-timer" style="font-size:15px;font-weight:800;color:#fff;min-width:62px;text-align:right">2:00</span></div>
+  <div class="stage"><div class="fing f1"></div><div class="fing f2"></div><div class="fing f3"></div><div class="palm"></div>
+  <div class="phone"><div class="notch"></div>
   <div class="mailcard">
     <div class="mailhead">
       <div style="display:flex;gap:11px;align-items:center">
@@ -352,6 +373,7 @@ body.playing #decor{opacity:.35}
     </div>
     <div class="mailbody" id="g-body"></div>
   </div>
+  </div><div class="thumb"></div></div>
   <div class="answer-row">
     <button class="btn btn-phish" onclick="Game.answer('phish')"><span class="ic" id="ic-hook"></span> PHISH</button>
     <button class="btn btn-real" onclick="Game.answer('real')"><span class="ic" id="ic-chk"></span> REAL</button>
