@@ -12,32 +12,18 @@
  "mails": [
   {
    "n": 1,
-   "id": "instagram-gmail",
-   "verdict": "phish",
+   "id": "zomato-receipt",
+   "verdict": "real",
    "difficulty": "easy",
-   "from_name": "Instagram Support",
-   "from_address": "instagam.support@gmail.com",
-   "subject": "We noticed a login from a new device",
-   "body": "Hi,\n\nSomeone tried to log in to your account from Lagos on a Samsung phone. If this wasn't you, secure your account within 24 hours or it will be locked.\n\nSecure my account:\ninstagram-help.example/secure\n\nInstagram Support",
-   "link_display": "instagram-help.example/secure",
-   "link_actual": "instagram-help.example/secure",
-   "tell_location": "Sender address: 'instagam' (missing an r) and a free Gmail address, not Instagram.",
-   "lesson": "Fake sender. It says instagam, not Instagram."
+   "from_name": "Zomato",
+   "from_address": "receipts@zomato-orders.example",
+   "subject": "Your order from Biryani House was delivered. Rs 312",
+   "body": "Hi Aarav,\n\nThanks for ordering. Order #ZM5521 from Biryani House: 1 Chicken Biryani and 1 Coke. Total Rs 312, paid by UPI. Delivered at 8:42 pm.\n\nRate your order in the Zomato app. Enjoy your meal!",
+   "tell_location": "No tell. A receipt for a meal you ordered, exact total, nothing to pay, no login link.",
+   "lesson": "Real. It is a receipt for food you ordered."
   },
   {
    "n": 2,
-   "id": "amazon-order",
-   "verdict": "real",
-   "difficulty": "easy",
-   "from_name": "Amazon.in",
-   "from_address": "order-update@amazon-in-orders.example",
-   "subject": "Your order of \"Noise Cancelling Earbuds\" is out for delivery today",
-   "body": "Hi Rahul,\n\nYour order #402-1187 (Noise Cancelling Earbuds, Rs 1,299, paid by UPI) will arrive today by 8 pm. You can track it anytime in the Amazon app under Your Orders.\n\nNo action needed.",
-   "tell_location": "No tell. You actually ordered it, the item and price are specific, nothing more to pay, no link, and tracking is in the app.",
-   "lesson": "Real. You ordered it, and it asks for nothing."
-  },
-  {
-   "n": 3,
    "id": "whatsapp-ban",
    "verdict": "phish",
    "difficulty": "easy",
@@ -49,6 +35,20 @@
    "link_actual": "whatsapp-verify-now.example/keep",
    "tell_location": "A scary ban threat with a 24 hour clock, a 'verify now' link, and a sender address that is not WhatsApp's own.",
    "lesson": "Fake. Scary ban threat and a link from a fake sender."
+  },
+  {
+   "n": 3,
+   "id": "drive-gooogle",
+   "verdict": "phish",
+   "difficulty": "easy",
+   "from_name": "Google Drive",
+   "from_address": "share-noreply@gooogle-drive-share.example",
+   "subject": "Priya shared \"Exam notes FINAL\" with you",
+   "body": "Priya Nair shared a file with you.\n\nSign in with your Google account to view \"Exam notes FINAL\".\n\nSign in to view:\ngooogle-drive-share.example/signin\n\nGoogle Drive",
+   "link_display": "gooogle-drive-share.example/signin",
+   "link_actual": "gooogle-drive-share.example/signin",
+   "tell_location": "The domain says 'gooogle' with three o's, and a 'sign in to view' link is the trap.",
+   "lesson": "Fake link. It says gooogle with three o's."
   },
   {
    "n": 4,
@@ -64,29 +64,27 @@
   },
   {
    "n": 5,
-   "id": "drive-gooogle",
+   "id": "kseb-disconnect",
    "verdict": "phish",
-   "difficulty": "easy",
-   "from_name": "Google Drive",
-   "from_address": "share-noreply@gooogle-drive-share.example",
-   "subject": "Priya shared \"Exam notes FINAL\" with you",
-   "body": "Priya Nair shared a file with you.\n\nSign in with your Google account to view \"Exam notes FINAL\".\n\nSign in to view:\ngooogle-drive-share.example/signin\n\nGoogle Drive",
-   "link_display": "gooogle-drive-share.example/signin",
-   "link_actual": "gooogle-drive-share.example/signin",
-   "tell_location": "The domain says 'gooogle' with three o's, and a 'sign in to view' link is the trap.",
-   "lesson": "Fake link. It says gooogle with three o's."
+   "difficulty": "medium",
+   "from_name": "KSEB Billing",
+   "from_address": "billing@kseb-bill-pay.example",
+   "subject": "Your power will be disconnected tonight at 9:30 pm",
+   "body": "Dear customer,\n\nYour electricity bill of Rs 2,340 is overdue. Your connection will be disconnected tonight at 9:30 pm.\n\nCall officer Suresh now on 98XXXXXX10 and pay by sharing your screen to avoid disconnection.",
+   "tell_location": "'Disconnected tonight', a personal mobile number instead of an official helpline, and a request to share your screen.",
+   "lesson": "Fake. Real power companies do not cut power tonight or ask for screen share."
   },
   {
    "n": 6,
-   "id": "zomato-receipt",
+   "id": "amazon-order",
    "verdict": "real",
    "difficulty": "easy",
-   "from_name": "Zomato",
-   "from_address": "receipts@zomato-orders.example",
-   "subject": "Your order from Biryani House was delivered. Rs 312",
-   "body": "Hi Aarav,\n\nThanks for ordering. Order #ZM5521 from Biryani House: 1 Chicken Biryani and 1 Coke. Total Rs 312, paid by UPI. Delivered at 8:42 pm.\n\nRate your order in the Zomato app. Enjoy your meal!",
-   "tell_location": "No tell. A receipt for a meal you ordered, exact total, nothing to pay, no login link.",
-   "lesson": "Real. It is a receipt for food you ordered."
+   "from_name": "Amazon.in",
+   "from_address": "order-update@amazon-in-orders.example",
+   "subject": "Your order of \"Noise Cancelling Earbuds\" is out for delivery today",
+   "body": "Hi Rahul,\n\nYour order #402-1187 (Noise Cancelling Earbuds, Rs 1,299, paid by UPI) will arrive today by 8 pm. You can track it anytime in the Amazon app under Your Orders.\n\nNo action needed.",
+   "tell_location": "No tell. You actually ordered it, the item and price are specific, nothing more to pay, no link, and tracking is in the app.",
+   "lesson": "Real. You ordered it, and it asks for nothing."
   },
   {
    "n": 7,
@@ -114,18 +112,6 @@
   },
   {
    "n": 9,
-   "id": "kseb-disconnect",
-   "verdict": "phish",
-   "difficulty": "medium",
-   "from_name": "KSEB Billing",
-   "from_address": "billing@kseb-bill-pay.example",
-   "subject": "Your power will be disconnected tonight at 9:30 pm",
-   "body": "Dear customer,\n\nYour electricity bill of Rs 2,340 is overdue. Your connection will be disconnected tonight at 9:30 pm.\n\nCall officer Suresh now on 98XXXXXX10 and pay by sharing your screen to avoid disconnection.",
-   "tell_location": "'Disconnected tonight', a personal mobile number instead of an official helpline, and a request to share your screen.",
-   "lesson": "Fake. Real power companies do not cut power tonight or ask for screen share."
-  },
-  {
-   "n": 10,
    "id": "friend-cricket",
    "verdict": "real",
    "difficulty": "easy",
@@ -135,6 +121,20 @@
    "body": "Hey,\n\nWe are playing a tennis-ball match Saturday at 7 am on the main ground. Bring water. Let me know if you are in, just reply to this mail.\n\nSee you!\nAarav",
    "tell_location": "No tell. A friend, normal tone, no link, no money, no pressure.",
    "lesson": "Real. A friend with a normal message and no link."
+  },
+  {
+   "n": 10,
+   "id": "instagram-gmail",
+   "verdict": "phish",
+   "difficulty": "easy",
+   "from_name": "Instagram Support",
+   "from_address": "instagam.support@gmail.com",
+   "subject": "We noticed a login from a new device",
+   "body": "Hi,\n\nSomeone tried to log in to your account from Lagos on a Samsung phone. If this wasn't you, secure your account within 24 hours or it will be locked.\n\nSecure my account:\ninstagram-help.example/secure\n\nInstagram Support",
+   "link_display": "instagram-help.example/secure",
+   "link_actual": "instagram-help.example/secure",
+   "tell_location": "Sender address: 'instagam' (missing an r) and a free Gmail address, not Instagram.",
+   "lesson": "Fake sender. It says instagam, not Instagram."
   }
  ]
 }
