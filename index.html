@@ -481,7 +481,7 @@ function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); c
 function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $(id).classList.add('on'); document.body.classList.toggle('playing', id==='v-game'); if(id==='v-game') fitStage(); }
 function fitStage(){ const st=document.querySelector('.stage'); if(!st) return; const h=st.clientHeight; if(h>50) st.style.setProperty('--wj', (h/.86*.7126)+'px'); }
 addEventListener('resize',()=>{fitStage();fitMail();});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{fitStage();fitMail();});
-function fitMail(){ const b=$('g-body'); if(!b||!b.clientHeight) return; let f=15; b.style.fontSize=f+'px'; while(b.scrollHeight>b.clientHeight+1&&f>10.5){ f-=.5; b.style.fontSize=f+'px'; } const sj=$('g-subject'); if(sj){ sj.style.fontSize=(f<13?14.5:f<14.5?15.5:'') +(f<14.5?'px':''); } }
+function fitMail(){ const b=$('g-body'); if(!b||!b.clientHeight) return; let f=15; b.style.fontSize=f+'px'; while(b.scrollHeight>b.clientHeight+1&&f>10.5){ f-=.5; b.style.fontSize=f+'px'; } const sj=$('g-subject'); if(sj){ sj.style.fontSize=(f<13?14.5:f<14.5?15.5:'') +(f<14.5?'px':''); } while(b.scrollHeight>b.clientHeight+1&&f>10.5){ f-=.5; b.style.fontSize=f+'px'; } }
 async function loadMails(){ const r = await fetch('game10.json'); const j = await r.json(); MAILS = j.mails; }
 function mailClock(i){ return String(9 + Math.floor(i*7/10)).padStart(2,'0') + ':' + String((14 + i*7) % 60).padStart(2,'0'); }
 
@@ -589,6 +589,7 @@ const Host = {
       if (this.started && d.answers){ p.answers = d.answers; if (Object.keys(d.answers).length>=MAILS.length && !p.finishedMs) p.finishedMs = Date.now()-this.startAt; }
       this.render();
       if (this.started) conn.send({t:'start', startAt:this.startAt});
+      if (this.ended) conn.send({t:'end', board:this.board()});
     }
     if (d.t === 'answer'){
       const p = this.players[d.playerId]; if(!p || this.ended) return;
@@ -627,7 +628,7 @@ const Host = {
     return Object.values(this.players).map(p=>{
       let correct=0;
       MAILS.forEach((m,i)=>{ const a=p.answers[i+1]; if(a && a.choice===m.verdict) correct++; });
-      return { name:p.name, avatar:p.avatar, correct, time:(p.finishedMs!=null?p.finishedMs:20*60*1000), finished:p.finishedMs!=null };
+      return { id:p.id, name:p.name, avatar:p.avatar, correct, time:(p.finishedMs!=null?p.finishedMs:20*60*1000), finished:p.finishedMs!=null };
     }).sort((a,b)=> b.correct-a.correct || a.time-b.time);
   },
   end(manual){
@@ -702,7 +703,7 @@ function connectToHost(code){
   const conn = Player.peer.connect('phish-or-real-'+code, {reliable:true});
   Player.conn = conn;
   const hello = ()=> conn.send({t:'join', playerId:Player.id, name:Player.name, avatar:Player.avatar, answers:Game.answers});
-  conn.on('open', ()=>{ hello(); $('j-status').textContent=''; show('v-join'); });
+  conn.on('open', ()=>{ hello(); $('j-status').textContent=''; if(!Game.began) show('v-join'); });
   conn.on('data', d => playerOnData(d));
   conn.on('close', ()=>{
     toast('Lost connection to host — reconnecting…');
@@ -749,7 +750,7 @@ function startTips(){
 function showPlayerResults(board){
   clearInterval(tipTimer);
   show('v-results');
-  const me = board.findIndex(p=>p.name===Player.name);
+  let me = board.findIndex(p=>p.id===Player.id); if(me<0) me = board.findIndex(p=>p.name===Player.name);
   const rank = me+1;
   const mine = board[me];
   const SV={score:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#e9d5ff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>',streak:FLAME,time:'<svg viewBox="0 0 30 30"><circle cx="15" cy="16" r="12" fill="#e9d5ff"/><path d="M15 9v7l5 3" stroke="#5b21b6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'};
@@ -770,6 +771,8 @@ function showPlayerResults(board){
 const Game = {
   cur:1, answers:{}, startAt:0, mailShownAt:0, perMail:120000, mailTimer:null, tick:null, locked:false, score:0, streak:0,
   begin(startAt){
+    if (this.began && this.startAt===startAt) return; /* reconnect: do not restart */
+    this.began = true;
     this.startAt = startAt;
     const wait = startAt - Date.now();
     show('v-waiting');
