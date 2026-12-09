@@ -585,15 +585,31 @@ const Host = {
   init(){
     this.code = Array.from({length:6},()=>CODE_ALPHABET[Math.floor(Math.random()*CODE_ALPHABET.length)]).join('');
     $('h-code').textContent = this.code;
+    this.openPeer();
+    this.render();
+  },
+  openPeer(){
+    this._gen=(this._gen||0)+1; const g=this._gen;
     $('h-status').innerHTML = '<span class="spin"></span> opening room…';
+    if (this.peer && !this.peer.destroyed){ try{ this.peer.destroy(); }catch(e){} }
     this.peer = new Peer('phish-or-real-' + this.code, {debug:0});
-    this.peer.on('open', ()=>{ $('h-status').textContent='Room open. Waiting for players…'; $('h-livedot').classList.remove('off'); });
+    this.peer.on('open', ()=>{ if(!this.started){ $('h-status').textContent='Room open. Waiting for players…'; } $('h-livedot').classList.remove('off'); });
+    this.peer.on('disconnected', ()=>{ try{ this.peer.reconnect(); }catch(e){} });
     this.peer.on('error', e=>{
-      if (String(e).includes('is taken')){ this.init(); }
-      else { $('h-status').textContent='Connection issue: '+e.type+' — check internet and reload if it stays.'; $('h-livedot').classList.add('off'); }
+      if (g!==this._gen) return;
+      if (String(e).includes('is taken')){
+        if (this.started || Object.keys(this.players).length){ setTimeout(()=>{ if(g===this._gen) this.openPeer(); }, 4000); }
+        else { this.init(); }
+        return;
+      }
+      if (['network','server-error','socket-error','socket-closed','disconnected'].indexOf(e.type)>=0){
+        $('h-status').textContent='Reconnecting…';
+        setTimeout(()=>{ if(g===this._gen) this.openPeer(); }, 3000);
+      } else {
+        $('h-status').textContent='Connection issue: '+e.type+' — check internet and reload if it stays.'; $('h-livedot').classList.add('off');
+      }
     });
     this.peer.on('connection', conn => this.onConn(conn));
-    this.render();
   },
   onConn(conn){
     conn.on('data', d => this.onData(conn, d));
@@ -707,15 +723,32 @@ const FUN_A=['Sneaky','Clever','Speedy','Sleepy','Brave','Lucky','Sharp','Cosmic
 const FUN_B=['Otter','Falcon','Panda','Fox','Owl','Koala','Tiger','Llama','Gecko','Dolphin'];
 const funName=()=>FUN_A[Math.floor(Math.random()*10)]+' '+FUN_B[Math.floor(Math.random()*10)];
 const Net = {
+  code:'', tries:0, joining:false, gen:0,
   join(){
     const code = $('j-code').value.trim().toUpperCase();
     const name = $('j-name').value.trim();
     if (code.length!==6){ $('j-status').textContent='Enter the 6-letter room code.'; return; }
     Player.name = name || funName(); Player.avatar = pickedAvatar;
-    $('j-status').innerHTML='<span class="spin"></span> connecting…';
+    this.code = code; this.tries = 0; this.joining = true;
+    this.tryPeer();
+  },
+  tryPeer(){
+    this.tries++; const g=++this.gen;
+    $('j-status').innerHTML='<span class="spin"></span> connecting'+(this.tries>1?' \u00b7 try '+this.tries:'')+'…';
+    if (Player.peer && !Player.peer.destroyed){ try{ Player.peer.destroy(); }catch(e){} }
     Player.peer = new Peer({debug:0});
-    Player.peer.on('open', ()=> connectToHost(code));
-    Player.peer.on('error', e=>{ $('j-status').textContent='Connection issue: '+e.type+'. Check internet, retry.'; });
+    Player.peer.on('open', ()=>{ if(g===this.gen) connectToHost(this.code); });
+    Player.peer.on('disconnected', ()=>{ try{ Player.peer.reconnect(); }catch(e){} });
+    Player.peer.on('error', e=>{
+      if (g!==this.gen) return;
+      if (e.type==='peer-unavailable'){
+        if (this.joining && !Game.began){ this.joining=false; $('j-status').textContent='No room with that code. Check the code and that the host screen is open.'; }
+        else { setTimeout(()=>connectToHost(this.code), 2500); }
+        return;
+      }
+      if (this.joining && this.tries<6){ setTimeout(()=>{ if(g===this.gen && this.joining) this.tryPeer(); }, 1800); }
+      else if (this.joining){ this.joining=false; $('j-status').textContent='Still cannot connect. Check internet, then tap JOIN again.'; }
+    });
   }
 };
 function connectToHost(code){
@@ -725,15 +758,23 @@ function connectToHost(code){
   conn.on('open', ()=>{ hello(); $('j-status').textContent=''; if(!Game.began) show('v-join'); });
   conn.on('data', d => playerOnData(d));
   conn.on('close', ()=>{
+    if (Net.joining && !Game.began) return;
     toast('Lost connection to host — reconnecting…');
     setTimeout(()=>connectToHost(code), 2000);
   });
-  conn.on('error', ()=>{ $('j-status').textContent='Could not reach that room. Check the code.'; });
-  setTimeout(()=>{ if(!conn.open){ $('j-status').textContent='Could not reach that room. Check the code and that the host screen is open.'; } }, 7000);
+  conn.on('error', ()=>{ if(Net.joining && !Game.began){ $('j-status').textContent='Could not reach that room. Check the code.'; } });
+  setTimeout(()=>{
+    if (conn.open) return;
+    if (Net.joining && !Game.began){
+      if (Net.tries<6) Net.tryPeer();
+      else { Net.joining=false; $('j-status').textContent='Could not reach that room. Check the code and that the host screen is open.'; }
+    } else { setTimeout(()=>connectToHost(code), 2500); }
+  }, 7000);
 }
 function playerOnData(d){
   if (!d || !d.t) return;
   if (d.t === 'welcome'){
+    Net.joining=false;
     if (!d.started){ showLobbyWaiting(); }
   }
   if (d.t === 'roster'){ renderBubbles(d.players); }
