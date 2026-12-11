@@ -573,7 +573,10 @@ function renderMailInto(m, els){
 /* ============ UI entry ============ */
 document.addEventListener('DOMContentLoaded',()=>{ const m=$('m-landing'); if(m) m.innerHTML=mascot('happy',110); });
 const UI = {
-  hostSetup(){ show('v-host'); Host.init(); },
+  hostSetup(){ UI.hostGate(); },
+  hostGate(){ const g=$('host-gate'); g.style.display='flex'; const i=$('hg-code'); i.value=''; $('hg-err').textContent=''; setTimeout(()=>i.focus(),60); },
+  hostGateTry(){ const i=$('hg-code'); if(i.value==='1664'){ $('host-gate').style.display='none'; show('v-host'); Host.init(); } else { $('hg-err').textContent='Wrong code'; i.value=''; i.focus(); } },
+  hostGateCancel(){ $('host-gate').style.display='none'; show('v-landing'); },
   joinSetup(){ show('v-join'); Player.presetup();
     const n=$('j-name'); if(!n.value) n.value=funName();
     pickedAvatar=AVATARS[Math.floor(Math.random()*AVATARS.length)][0];
@@ -997,6 +1000,14 @@ Game.finish=function(){of.call(this);const sc=this.score||0,n=sc>=8?3:sc>=5?2:sc
 })();
 
 </script>
+<div id="host-gate" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(20,8,52,.97);align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center">
+  <div class="mono" style="letter-spacing:5px;color:var(--faint);font-size:15px">HOST ONLY</div>
+  <div style="color:#fff;font-size:20px;font-weight:900;max-width:340px">Enter the host code to create a game</div>
+  <input id="hg-code" type="password" inputmode="numeric" autocomplete="off" placeholder="Host code" onkeydown="if(event.key==='Enter')UI.hostGateTry()" style="background:#2a1070;border:3px solid #a98aff;border-radius:16px;color:#fff;font-size:24px;font-weight:900;text-align:center;letter-spacing:6px;padding:12px 16px;width:230px;outline:none">
+  <div id="hg-err" style="color:#fff;font-size:14px;font-weight:800;min-height:18px"></div>
+  <button class="btn btn-start" style="min-height:60px;font-size:22px;padding:10px 34px" onclick="UI.hostGateTry()">UNLOCK</button>
+  <button class="btn btn-ghost" style="min-height:52px;font-size:18px;padding:8px 28px" onclick="UI.hostGateCancel()">CANCEL</button>
+</div>
 <div id="qr-zoom" onclick="Host.qrZoom(false)" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(20,8,52,.97);align-items:center;justify-content:center;flex-direction:column;gap:20px;cursor:pointer;text-align:center;padding:24px">
   <div class="mono" style="letter-spacing:5px;color:var(--faint);font-size:15px">SCAN TO JOIN</div>
   <div id="qr-zoom-img" style="background:#fff;border-radius:26px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.55)"></div>
@@ -1004,4 +1015,4 @@ Game.finish=function(){of.call(this);const sc=this.score||0,n=sc>=8?3:sc>=5?2:sc
   <div style="color:var(--dim);font-size:14px">Tap anywhere to go back</div>
 </div>
 </body>
-  </html>
+    </html>
