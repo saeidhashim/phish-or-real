@@ -317,6 +317,7 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
   <div style="text-align:center;margin-bottom:30px">
     <div class="brand t3d"><span class="row ph">PHISH</span><span class="or">or</span><span class="row rl">REAL</span></div>
     <div class="tag" style="font-size:14px;margin-top:14px;font-weight:700">10 emails. Can you spot the phish?</div>
+    <div style="color:var(--faint);font-size:12px;margin-top:10px;letter-spacing:.8px">Created by 2nd cybersecurity</div>
   </div>
   <div class="menu-card" style="display:flex;flex-direction:column;gap:16px;width:100%;max-width:420px;margin:0 auto">
     <button class="btn btn-green btn-start" onclick="UI.joinSetup()">JOIN GAME</button>
@@ -328,6 +329,7 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
 <div class="view" id="v-join" style="justify-content:center">
   <div style="text-align:center;margin-bottom:26px">
     <div class="brand" style="font-size:26px"><span class="ph">PHISH</span> <span class="or">or</span> <span class="rl">REAL</span></div>
+    <div style="color:var(--faint);font-size:11.5px;margin-top:6px;letter-spacing:.8px">Created by 2nd cybersecurity</div>
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:14px;padding-top:30px">
     <div style="text-align:center;margin:-48px 0 4px"><span class="banner">JOIN</span></div>
@@ -356,8 +358,9 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
       <div class="card" style="text-align:center">
         <div class="label" style="letter-spacing:3px">STUDENTS JOIN WITH CODE</div>
         <div class="mono" id="h-code" style="font-size:56px;font-weight:800;letter-spacing:12px;color:var(--cyan);margin:12px 0 6px;text-shadow:0 0 30px rgba(63,217,255,.4)">······</div>
-        <div id="h-qr" style="margin:12px auto 4px;background:#fff;border-radius:18px;padding:12px;width:216px;height:216px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(8,0,40,.35)"></div>
+        <div id="h-qr" onclick="Host.qrZoom(true)" title="Tap to enlarge for the projector" style="margin:12px auto 4px;background:#fff;border-radius:18px;padding:12px;width:216px;height:216px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(8,0,40,.35);cursor:pointer"></div>
         <div style="color:var(--dim);font-size:13px">Point your phone camera at the QR, or open the game and type the code</div>
+        <div style="color:var(--faint);font-size:11.5px;margin-top:3px">Tap the QR to fill the screen</div>
       </div>
       <div class="card" style="display:none;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--dim)"><span><img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI0NDRDZERCIgZD0iTTM2IDI3YzAgMi4yMDktMS43OTEgNC00IDRINGMtMi4yMDkgMC00LTEuNzkxLTQtNFY5YzAtMi4yMDkgMS43OTEtNCA0LTRoMjhjMi4yMDkgMCA0IDEuNzkxIDQgNHYxOHoiLz48cGF0aCBmaWxsPSIjOTlBQUI1IiBkPSJNMTEuOTUgMTcuNjM2TC42MzcgMjguOTQ5Yy0uMDI3LjAyOC0uMDM3LjA2My0uMDYuMDkxLjM0LjU3LjgxNCAxLjA0MyAxLjM4NCAxLjM4NC4wMjktLjAyMy4wNjMtLjAzMy4wOS0uMDZMMTMuMzY1IDE5LjA1Yy4zOS0uMzkxLjM5LTEuMDIzIDAtMS40MTQtLjM5Mi0uMzkxLTEuMDI0LS4zOTEtMS40MTUgME0zNS40MjMgMjkuMDRjLS4wMjEtLjAyOC0uMDMzLS4wNjMtLjA2LS4wOUwyNC4wNTEgMTcuNjM2Yy0uMzkyLS4zOTEtMS4wMjQtLjM5MS0xLjQxNSAwcy0uMzkxIDEuMDIzIDAgMS40MTRsMTEuMzEzIDExLjMxNGMuMDI2LjAyNi4wNjIuMDM3LjA5LjA2LjU3MS0uMzQgMS4wNDQtLjgxNCAxLjM4NC0xLjM4NCIvPjxwYXRoIGZpbGw9IiM5OUFBQjUiIGQ9Ik0zMiA1SDRDMS43OTEgNSAwIDYuNzkxIDAgOXYxLjAzbDE0LjUyOCAxNC40OTZjMS44OTQgMS44OTMgNC45ODggMS44OTMgNi44ODQgMEwzNiAxMC4wMDlWOWMwLTIuMjA5LTEuNzkxLTQtNC00eiIvPjxwYXRoIGZpbGw9IiNFMUU4RUQiIGQ9Ik0zMiA1SDRDMi40MTIgNSAxLjA1MSA1LjkzNC40MDUgNy4yNzVsMTQuNzY2IDE0Ljc2N2MxLjU2MiAxLjU2MiA0LjA5NiAxLjU2MiA1LjY1NyAwTDM1LjU5NSA3LjI3NUMzNC45NDkgNS45MzQgMzMuNTg5IDUgMzIgNXoiLz48cGF0aCBmaWxsPSIjNjY3NTdGIiBkPSJNMTUgOS4yN2MwLS43My4zNjUtMS4yNyAxLTEuMjdoMy42MmMuODM5IDAgMS4xNzQuNDkgMS4xNzQgMSAwIC40OTYtLjM0OSAxLTEuMDM1IDFoLTIuNzA4djJoMi41MzNjLjcxNiAwIDEuMDY1LjQ4OSAxLjA2NSAxIDAgLjQ5Ni0uMzY2IDEtMS4wNjUgMWgtMi41MzN2MmgyLjg0Yy42OTkgMCAxLjAzNy40ODkgMS4wMzcgMSAwIC40OTYtLjM1MyAxLTEuMDM3IDFoLTMuNzY2QzE1LjQ4MiAxOCAxNSAxNy40NjkgMTUgMTYuODEyVjkuMjd6Ii8+PC9zdmc+" style="height:20px;width:20px;vertical-align:-3px" alt=""> Emails</span><b style="color:var(--txt)">10</b></div>
@@ -369,6 +372,7 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
       <button class="btn btn-rose" id="h-end" style="display:none" onclick="Host.end(true)">END &amp; SHOW RESULTS</button>
       
       <div id="h-status" style="text-align:center;color:var(--faint);font-size:12.5px"></div>
+      <div style="text-align:center;color:var(--faint);font-size:11px;margin-top:6px;letter-spacing:.8px">Created by 2nd cybersecurity</div>
     </div>
     <div class="card" style="display:flex;flex-direction:column;min-height:0">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -414,6 +418,7 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
   <div class="brand" style="font-size:34px;margin-bottom:10px"><span style="color:#fff">YOU'RE IN!</span></div>
   <div style="color:#e9ddff;font-size:15px;font-weight:700;line-height:1.4;max-width:300px;margin:0 auto">Waiting for the host. Warm up those detective eyes!</div>
   <div id="bubbles" style="flex:1;min-height:0;margin:10px -18px 0"></div>
+  <div style="color:rgba(233,221,255,.5);font-size:11px;letter-spacing:.8px;padding:6px 0 2px">Created by 2nd cybersecurity</div>
 </div>
 
 <!-- WAITING -->
@@ -431,6 +436,7 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
     <div style="font-size:14px;line-height:1.5" id="w-tip"></div>
   </div>
   <div style="color:var(--faint);font-size:12px;margin-top:22px">Watch the big screen for the leaderboard <img class="emoji" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHBhdGggZmlsbD0iI0ZGQUMzMyIgZD0iTTUuMTIzIDVoNkMxMi4yMjcgNSAxMyA0Ljg5NiAxMyA2VjRjMC0xLjEwNC0uNzczLTItMS44NzctMmgtOGMtMiAwLTMuNTgzIDIuMTI1LTMgNSAwIDAgMS43OTEgOS4zNzUgMS45MTcgOS45NThDMi4zNzMgMTguNSA0LjE2NCAyMCA2LjA4MSAyMGg2Ljk1OGMxLjEwNSAwLS4wMzktMS44OTYtLjAzOS0zdi0yYzAgMS4xMDQtLjc3MyAyLTEuODc3IDJoLTRjLTEuMTA0IDAtMS44MzMtMS4wNDItMi0yUzMuNTM5IDcuNjY3IDMuNTM5IDcuNjY3QzMuMjA2IDUuNzUgNC4wMTggNSA1LjEyMyA1em0yNS44MTIgMGgtNkMyMy44MzEgNSAyMiA0Ljg5NiAyMiA2VjRjMC0xLjEwNCAxLjgzMS0yIDIuOTM1LTJoOGMyIDAgMy41ODQgMi4xMjUgMyA1IDAgMC0xLjYzMyA5LjQxOS0xLjc3MSAxMC0uMzU0IDEuNS0yLjA0MiAzLTQgM2gtNy4xNDZDMjEuOTE0IDIwIDIyIDE4LjEwNCAyMiAxN3YtMmMwIDEuMTA0IDEuODMxIDIgMi45MzUgMmg0YzEuMTA0IDAgMS44MzQtMS4wNDIgMi0yczEuNTg0LTcuMzMzIDEuNTg0LTcuMzMzQzMyLjg1MSA1Ljc1IDMyLjA0IDUgMzAuOTM1IDV6TTIwLjgzMiAyMmMwLTYuOTU4LTIuNzA5IDAtMi43MDkgMHMtMy02Ljk1OC0zIDAtMy4yOTEgMTAtMy4yOTEgMTBoMTIuMjkyYy0uMDAxIDAtMy4yOTItMy4wNDItMy4yOTItMTB6Ii8+PHBhdGggZmlsbD0iI0ZGQ0M0RCIgZD0iTTI5LjEyMyA2LjU3N2MwIDYuNzc1LTYuNzcgMTguMTkyLTExIDE4LjE5Mi00LjIzMSAwLTExLTExLjQxNy0xMS0xOC4xOTIgMC01LjE5NSAxLTYuMzE5IDMtNi4zMTkgMS4zNzQgMCA2LjAyNS0uMDI3IDgtLjAyN2w3LS4wMDFjMi45MTctLjAwMSA0IC42ODQgNCA2LjM0N3oiLz48cGF0aCBmaWxsPSIjQzE2OTRGIiBkPSJNMjcgMzNjMCAxLjEwNC4yMjcgMi0uODc3IDJoLTE2QzkuMDE4IDM1IDkgMzQuMTA0IDkgMzN2LTFjMC0xLjEwNCAxLjE2NC0yIDIuMjA2LTJoMTMuOTE3YzEuMDQyIDAgMS44NzcuODk2IDEuODc3IDJ2MXoiLz48cGF0aCBmaWxsPSIjQzE2OTRGIiBkPSJNMjkgMzQuNjI1YzAgLjc2LjE2NSAxLjM3NS0xLjI1MiAxLjM3NUg4LjQ5OEM3LjIwNiAzNiA3IDM1LjM4NSA3IDM0LjYyNXYtLjI1QzcgMzMuNjE1IDcuNzM4IDMzIDguNDk4IDMzaDE5LjI1Yy43NTkgMCAxLjI1Mi42MTUgMS4yNTIgMS4zNzV2LjI1eiIvPjwvc3ZnPg==" style="height:20px;width:20px;vertical-align:-3px" alt=""></div>
+  <div style="color:var(--faint);font-size:11.5px;margin-top:14px;letter-spacing:.8px">Created by 2nd cybersecurity</div>
 </div>
 
 <!-- RESULTS (player) -->
@@ -442,6 +448,7 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
   <div id="r-mine" style="margin-bottom:16px"></div>
   <div class="board" id="r-board" style="overflow-y:auto"></div>
   <div style="text-align:center;color:var(--faint);font-size:12px;margin:14px 0">Ranked by most correct · ties broken by fastest total time</div>
+  <div style="text-align:center;color:var(--faint);font-size:11.5px;margin:-6px 0 12px;letter-spacing:.8px">Created by 2nd cybersecurity</div>
   <button class="btn btn-ghost" onclick="location.reload()">Back to start</button>
 </div>
 
@@ -455,6 +462,7 @@ body:has(#v-landing.on) #decor .drift:nth-child(5),body:has(#v-landing.on) #deco
   <div class="podium" id="lb-podium"></div>
   <div class="board" id="lb-rows"></div>
   <div style="text-align:center;color:var(--faint);font-size:12.5px;margin-top:16px">Ranked by most correct · ties broken by fastest total time</div>
+  <div style="text-align:center;color:var(--faint);font-size:11.5px;margin-top:6px;letter-spacing:.8px">Created by 2nd cybersecurity</div>
   <div style="text-align:center;margin-top:18px"><button class="btn btn-ghost" style="width:auto;padding:12px 26px" onclick="location.reload()">New game</button></div>
 </div>
 
@@ -593,9 +601,17 @@ const Host = {
       const box = $('h-qr'); box.innerHTML = qr.createImgTag(5,0);
       const img = box.querySelector('img'); if (img){ img.style.width='192px'; img.style.height='192px'; img.style.imageRendering='pixelated'; img.alt='QR code to join room '+this.code; }
     }catch(e){ const b=$('h-qr'); if(b) b.style.display='none'; }
+    try{
+      const base2 = location.origin + location.pathname.replace(/index\.html?$/,'');
+      const q2 = qrcode(0,'M'); q2.addData(base2+'?join=1&code='+this.code); q2.make();
+      const zb = $('qr-zoom-img'); if (zb){ zb.innerHTML = q2.createImgTag(13,0);
+        const zi = zb.querySelector('img'); if (zi){ zi.style.display='block'; zi.style.width='min(62vh,480px)'; zi.style.height='auto'; zi.style.imageRendering='pixelated'; zi.alt='Large QR code to join room '+this.code; } }
+      const zc = $('qr-zoom-code'); if (zc) zc.textContent = this.code;
+    }catch(e){ const z=$('qr-zoom'); if(z) z.remove(); }
     this.openPeer();
     this.render();
   },
+  qrZoom(on){ const z=$('qr-zoom'); if(z) z.style.display = on?'flex':'none'; },
   openPeer(){
     this._gen=(this._gen||0)+1; const g=this._gen;
     $('h-status').innerHTML = '<span class="spin"></span> opening room…';
@@ -971,12 +987,19 @@ w.innerHTML='<div class="starsrow" id="w-stars"></div><div class="ribbon"><span 
  '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:#e6dcff"><span>Players finished</span><b class="mono" id="w-prog">- / -</b></div><div class="wbar"><div id="w-bar" style="width:0%"></div></div>'+
  '<div style="font-size:12.5px;color:#cdbdff">Results stay hidden until the host ends the game…</div></div>'+
  '<div class="card" style="width:100%;margin-top:12px;text-align:left"><div style="display:flex;gap:10px;align-items:center;padding:0 6px"><img src="'+A('bolt')+'" style="width:34px" alt=""><div><div class="mono" style="font-size:11px;letter-spacing:2px;color:#cdbdff;font-weight:900">WHILE YOU WAIT</div><div style="font-size:14px;line-height:1.45;font-weight:700;margin-top:3px" id="w-tip"></div></div></div></div>'+
- '<div style="color:#cdbdff;font-size:12px;margin-top:16px;font-weight:700">Watch the big screen for the leaderboard</div>';
+ '<div style="color:#cdbdff;font-size:12px;margin-top:16px;font-weight:700">Watch the big screen for the leaderboard</div>'+
+ '<div style="color:#cdbdff;font-size:11px;margin-top:10px;letter-spacing:.8px;opacity:.75">Created by 2nd cybersecurity</div>';
 const of=Game.finish;
 Game.finish=function(){of.call(this);const sc=this.score||0,n=sc>=8?3:sc>=5?2:sc>=2?1:0;
  $('w-stars').innerHTML=[0,1,2].map(i=>IMG(i<n?(i==1?'star_on':'star_mid'):'star_off')).join('');};
 })();
 
 </script>
+<div id="qr-zoom" onclick="Host.qrZoom(false)" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(20,8,52,.97);align-items:center;justify-content:center;flex-direction:column;gap:20px;cursor:pointer;text-align:center;padding:24px">
+  <div class="mono" style="letter-spacing:5px;color:var(--faint);font-size:15px">SCAN TO JOIN</div>
+  <div id="qr-zoom-img" style="background:#fff;border-radius:26px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.55)"></div>
+  <div class="mono" id="qr-zoom-code" style="font-size:46px;font-weight:800;letter-spacing:12px;color:var(--cyan)"></div>
+  <div style="color:var(--dim);font-size:14px">Tap anywhere to go back</div>
+</div>
 </body>
-          </html>
+  </html>
